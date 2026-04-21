@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import abc
 import io
-from typing import NewType, Optional
+from typing import NewType
 
 from marimo._messaging.mimetypes import ConsoleMimeType
 from marimo._types.ids import CellId_t
@@ -19,7 +19,7 @@ class Stream(abc.ABC):
     The `write` method is called by the kernel.
     """
 
-    cell_id: Optional[CellId_t] = None
+    cell_id: CellId_t | None = None
 
     @abc.abstractmethod
     def write(self, data: KernelMessage) -> None:
@@ -78,7 +78,6 @@ class Stdout(io.TextIOBase):
 
     def _stop(self) -> None:
         """Tear down resources, if any."""
-        pass
 
 
 class Stderr(io.TextIOBase):
@@ -97,7 +96,6 @@ class Stderr(io.TextIOBase):
 
     def _stop(self) -> None:
         """Tear down resources, if any."""
-        pass
 
 
 class Stdin(io.TextIOBase):
@@ -105,4 +103,3 @@ class Stdin(io.TextIOBase):
 
     def _stop(self) -> None:
         """Tear down resources, if any."""
-        pass
